@@ -1,4 +1,5 @@
 import { api } from "./api";
+import apii from "./apii"
 
 export const galleryService = {
   // Create Gallery Image
@@ -21,7 +22,7 @@ export const galleryService = {
       formData.append("image", data.image);
     }
 
-    return await api.post("/gallery/create/", formData);
+    return await apii.post("/gallery/create/", formData);
   },
 
   // Get All Gallery Images
@@ -54,7 +55,7 @@ export const galleryService = {
       formData.append("image", data.image);
     }
 
-    return await api.put(`/gallery/${id}/`, formData);
+    return await apii.put(`/gallery/${id}/`, formData);
   },
 
   // Partial Update
@@ -67,12 +68,12 @@ export const galleryService = {
       }
     });
 
-    return await api.patch(`/gallery/${id}/`, formData);
+    return await apii.patch(`/gallery/${id}/`, formData);
   },
 
   // Delete Gallery Image
   deleteImage: async (id) => {
-    return await api.delete(`/gallery/${id}/`);
+    return await apii.delete(`/gallery/${id}/`);
   },
 
   // Get Categories
@@ -82,6 +83,6 @@ export const galleryService = {
 
   // Create Category
   createCategory: async (data) => {
-    return await api.post("/gallery/categories/", data);
+    return await apii.post("/gallery/categories/", data);
   },
 };

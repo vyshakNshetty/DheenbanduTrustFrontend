@@ -4,13 +4,13 @@ import apii from "../services/apii"
 export const getAboutPreview = () => api.get("/about/preview/");
 
 export const createAboutPreview = (data) =>
-  api.post("/about/preview/", data);
+  apii.post("/about/preview/", data);
 
 export const updateAboutPreview = (data) =>
-  api.put("/about/preview/", data);
+  apii.put("/about/preview/", data);
 
 export const patchAboutPreview = (data) =>
-  api.patch("/about/preview/", data);
+  apii.patch("/about/preview/", data);
 
 // -----------------------------------------------------------------------------------------
 export const getAboutSections = () => api.get("/about/");
@@ -19,10 +19,10 @@ export const getAboutSection = (id) =>
   api.get(`/about/${id}/`);
 
 export const createAboutSection = (formData) =>
-  api.post("/about/", formData);
+  apii.post("/about/", formData);
 
 export const updateAboutSection = (id, formData) =>
-  api.patch(`/about/${id}/`, formData);
+  apii.patch(`/about/${id}/`, formData);
 
 // export const deleteAboutSection = (id) =>
 //   api.delete(`/about/${id}/`);
@@ -30,7 +30,7 @@ export const updateAboutSection = (id, formData) =>
 
 // Get all team members
 export const getTeamMembers = async () => {
-  const response = await apii.get("/team/", {
+  const response = await api.get("/team/", {
     skipAuth: true,
   });
 
@@ -39,13 +39,13 @@ export const getTeamMembers = async () => {
 
 // Get single team member
 export const getTeamMember = async (id) => {
-  const response = await apii.get(`/team/${id}/`);
+  const response = await api.get(`/team/${id}/`);
   return response.data;
 };
 
 // Create team member
 export const createTeamMember = async (formData) => {
-  const response = await apii.post("/team/create/", formData);
+  const response = await apii.post("/team-create/", formData);
   return response.data;
 };
 
