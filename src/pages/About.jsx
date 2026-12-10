@@ -12,9 +12,10 @@ const About = () => {
   const [section,setSection]=useState([]);
   const [loading,setLoading]=useState(true);
   const [expanded, setExpanded] = useState({});
-  const [data , setData]=useState([]);
+  const [teamMembers, setTeamMembers] = useState([]);
 
 
+  
   useEffect(()=>{
     loadAbout();
     loadTeam();
@@ -32,19 +33,26 @@ const About = () => {
     }
   }
 
-  const loadTeam = async()=>{
-    try {
-      const res = await getTeamMembers();
-      setData(res)
-      // console.log(res)
+  const loadTeam = async () => {
+  try {
+    const res = await getTeamMembers();
 
-    } catch (error) {
-      console.log(error);
-      
-    } finally{
-      setLoading(false)
-    }
+    // console.log("Team API Response:", res);
+
+    const members = Array.isArray(res)
+      ? res
+      : Array.isArray(res?.results)
+      ? res.results
+      : [];
+
+    setTeamMembers(members);
+  } catch (error) {
+    console.error("Team loading error:", error);
+    setTeamMembers([]);
+  } finally {
+    setLoading(false);
   }
+};
 
   if (loading){
     return <LoadingSpinner fullScreen/>
@@ -174,7 +182,7 @@ const About = () => {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {data.map((member, index) => (
+            {teamMembers?.map((member, index) => (
               <motion.div
                 key={member.id}
                 initial={{ opacity: 0, y: 30 }}
@@ -185,14 +193,15 @@ const About = () => {
                 className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 text-center px-8 py-10"
               >
                 <div className="w-24 h-24 rounded-full border-4  bg-white flex items-center justify-center overflow-hidden mx-auto">
-
-                {data.image ?(<img
-                  src={member.image}
-                  alt={member.name}
-                  className="w-32 h-32 rounded-full object-cover mx-auto mb-6 border-4 border-primary-100"
-                />):(
-                  <FaUserCircle className="text-gray-400  text-7xl"/>
-                )}
+{member.image ? (
+  <img
+    src={member.image}
+    alt={member.name}
+    className="w-32 h-32 rounded-full object-cover mx-auto mb-6 border-4 border-primary-100"
+  />
+) : (
+  <FaUserCircle className="text-gray-400 text-7xl" />
+)}
                 </div>
 
                 <h3 className="text-2xl font-bold text-dark">{member.name}</h3>

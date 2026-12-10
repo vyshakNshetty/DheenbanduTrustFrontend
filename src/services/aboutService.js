@@ -30,11 +30,11 @@ export const updateAboutSection = (id, formData) =>
 
 // Get all team members
 export const getTeamMembers = async () => {
-  const response = await api.get("/team/", {
-    skipAuth: true,
-  });
+  const response = await api.get("/team/");
 
-  return response.data;
+  // console.log("Team API Response:", response);
+
+  return response;
 };
 
 // Get single team member
